@@ -26,19 +26,19 @@ public class AuthController {
 	private final AuthService authService;
 
 	@PostMapping("/register")
-	public ApiResponse<Object> register(@Valid @RequestBody RegisterRequest request) {
+	public ApiResponse<Object> register(@RequestBody RegisterRequest request) {
 
 		return authService.register(request);
 	}
 
 	@PostMapping("/login")
-	public ApiResponse<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+	public ApiResponse<LoginResponse> login(@RequestBody LoginRequest request) {
 
 		return authService.login(request);
 	}
 
 	@PostMapping("/refresh-token")
-	public ApiResponse<LoginResponse> refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
+	public ApiResponse<LoginResponse> refreshToken(@RequestBody RefreshTokenRequest request) {
 
 		return authService.refreshToken(request);
 	}
