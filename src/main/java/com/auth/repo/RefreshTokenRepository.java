@@ -6,11 +6,14 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.auth.entity.RefreshToken;
-import com.auth.entity.User;
+import com.auth.entity.Users;
 
 public interface RefreshTokenRepository extends JpaRepository<RefreshToken, UUID> {
 
 	Optional<RefreshToken> findByToken(String token);
 
-	void deleteByUser(User user);
+	Optional<RefreshToken> findByUser(Users user);
+
+	void deleteByUser(Users user);
+
 }

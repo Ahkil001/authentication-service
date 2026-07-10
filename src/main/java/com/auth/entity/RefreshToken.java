@@ -1,10 +1,8 @@
 package com.auth.entity;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.UUID;
-
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,32 +15,37 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Entity
-@Table(name = "refresh_tokens")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Entity
+@Table(name = "refresh_token")
 public class RefreshToken {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.UUID)
-	@JdbcTypeCode(SqlTypes.CHAR)
-	private UUID UUID;
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id")
+    private UUID id;
 
-	@Column(nullable = false, unique = true)
-	private String token;
+    @Column(nullable = false, unique = true, length = 500)
+    private String token;
 
-	@Column(nullable = false)
-	private LocalDateTime expiryDate;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private Users user;
 
-	@Column(nullable = false)
-	private Boolean revoked = false;
+    @Column(name = "expiry_at")
+    private LocalDateTime expiryAt;
 
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "user_id")
-	private User user;
+    @Column(name = "revoked")
+    private Boolean revoked;
+
+    @Column(name = "created_at")
+	private Timestamp createdAt;
 }

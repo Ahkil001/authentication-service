@@ -1,26 +1,19 @@
 package com.auth.service;
 
-import java.util.List;
-
-import com.auth.dto.JwtResponse;
+import com.auth.dto.ApiResponse;
 import com.auth.dto.LoginRequest;
+import com.auth.dto.LoginResponse;
+import com.auth.dto.RefreshTokenRequest;
 import com.auth.dto.RegisterRequest;
-import com.auth.dto.UserResponse;
 
 public interface AuthService {
 
-	String register(RegisterRequest request);
+	ApiResponse<Object> register(RegisterRequest request);
 
-	JwtResponse login(LoginRequest request);
+	ApiResponse<LoginResponse> login(LoginRequest request);
 
-	UserResponse validateToken(String authHeader);
+	ApiResponse<LoginResponse> refreshToken(RefreshTokenRequest request);
 
-	List<UserResponse> getAllUsers();
-
-	UserResponse getUserById(String id);
-
-	void deleteUser(String id);
-
-	UserResponse updateRole(String id, String role);
+	ApiResponse<Object> logout(String refreshToken);
 
 }

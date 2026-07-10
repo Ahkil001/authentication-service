@@ -7,7 +7,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import com.auth.entity.User;
+import com.auth.entity.Users;
 
 import lombok.AllArgsConstructor;
 
@@ -15,11 +15,11 @@ import lombok.AllArgsConstructor;
 public class CustomUserDetails implements UserDetails {
 
 	private static final long serialVersionUID = 1L;
-	private final User user;
+	private final Users user;
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
+		return List.of(new SimpleGrantedAuthority("ROLE_" + user.getUserRoles()));
 	}
 
 	@Override
